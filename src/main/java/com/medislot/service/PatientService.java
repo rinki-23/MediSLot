@@ -1,7 +1,10 @@
 package com.medislot.service;
 
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -76,5 +79,24 @@ public class PatientService {
 	}
 	public List<Patient> getAll() {
 		return patientRepo.findAll();
+	}
+	
+	public List<Map<String, Object>> getAllPatientForAdmin(){
+		List<Patient> patient = patientRepo.findAll();
+		List<Map<String, Object>> result = new ArrayList<>();
+		for(Patient patients : patient) {
+			Map<String, Object> item = new HashMap<>();
+			item.put("id", patients.getId());
+			item.put("name", patients.getUser().getName());
+			item.put("email", patients.getUser().getEmail());
+			item.put("age", patients.getAge());
+			item.put("phone", patients.getPhone());
+			
+			result.add(item);
+			
+		}
+		return result;
+		
+		
 	}
 }

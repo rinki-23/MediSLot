@@ -41,7 +41,9 @@ public class JwtFilter extends OncePerRequestFilter{  //runs exactly once for ev
 				UserDetails userDetails = userDetailsService.loadUserByUsername(email);
 				
 				if(jwtUtil.isTokenValid(token, userDetails)) {
+					// spring security authentication object
 					UsernamePasswordAuthenticationToken usernamePasswordAuthenticationtoken = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+					// collect additional information of request 
 					usernamePasswordAuthenticationtoken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 					
 					SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationtoken);

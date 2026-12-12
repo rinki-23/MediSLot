@@ -18,10 +18,10 @@ async function loadDoctors() {
          const li = document.createElement("li");
          const text = document.createElement("span");
          const badge = document.createElement("span");
-         badge.className = "badge " + (doctor.active ? "Active" : "Disable");
+         badge.className = "badge " + (doctor.active ? "active" : "disabled");
         const button = document.createElement("button");
         text.textContent =  doctor.user.name + " - " + doctor.specialization + " - " + doctor.experience + "  years - Rs " + doctor.fees;
-       badge.textContent = doctor.active ? "Active" : "Disable";
+       badge.textContent = doctor.active ? "Active" : "Disabled";
 
         button.textContent = doctor.active ? "Disable" : "Enable";
         li.appendChild(text);
@@ -41,12 +41,14 @@ async function loadDoctors() {
                 return;
             }
             if(result.ok){
-                message.textContent = "Successfull";
                 await loadDoctors();
+                message.textContent = "Doctor status updated";
+                
 
             }else{
                 const err = await result.json();
-                message.textContent = err;
+                message.textContent = err.message + " Could not update status";
+                
             }
         })
  })

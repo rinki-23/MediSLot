@@ -16,6 +16,7 @@ import com.medislot.entity.DoctorRequest;
 import com.medislot.entity.Doctors;
 import com.medislot.entity.StatusRequest;
 import com.medislot.service.DoctorService;
+import com.medislot.service.PatientService;
 
 @RestController
 @RequestMapping("/admin")
@@ -23,6 +24,9 @@ public class AdminController {
 
 	@Autowired
 	private DoctorService doctorService;
+	
+	@Autowired
+	private PatientService patientService;
 	
 	@PostMapping("/doctors")
 	public Map<String, Object> createDoctor(@RequestBody DoctorRequest request){
@@ -38,5 +42,10 @@ public class AdminController {
 	public Map<String, Object> setDoctor(@PathVariable int id, @RequestBody StatusRequest status) {
 		return doctorService.setDoctorStatus(id, status.getActive());
 		
+	}
+	
+	@GetMapping("/patients")
+	public List<Map<String, Object>> getAllPatientsForAdmin(){
+		return patientService.getAllPatientForAdmin();
 	}
 }

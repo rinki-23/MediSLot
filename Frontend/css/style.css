@@ -237,13 +237,13 @@ button:hover { background: var(--primary-dark); }
 }
 
 /* ---------- Cards for doctors, slots, appointments ---------- */
-#doctorList, #slotList, #appointmentList {
+#doctorList, #slotList, #appointmentList , #patientList{
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-#doctorList li, #slotList li, #appointmentList li {
+#doctorList li, #slotList li, #appointmentList li , #patientList li{
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -256,7 +256,7 @@ button:hover { background: var(--primary-dark); }
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
-#doctorList li:hover, #slotList li:hover {
+#doctorList li:hover, #slotList li:hover, #patinetList li:hover {
     border-color: var(--primary);
 }
 
@@ -269,7 +269,9 @@ button:hover { background: var(--primary-dark); }
 }
 .badge.booked    { background: #dcfce7; color: #166534; }
 .badge.cancelled { background: #fee2e2; color: #991b1b; }
-.badge.completed{ background: #dbeafe; color: #1e40af}
+.badge.completed{ background: #dbeafe; color: #1e40af;}
+.badge.active {background: #dcfce7; color: #166534;}
+.badge.disabled {background: #fee2e2; color: #991b1b;}
 
 /* allow the card to wrap so notes can go to a new line*/
 #appointmentList li{
